@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sprites</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid #6C5EB5;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #211C1A; color: #EDE6DA; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 13px; border-radius: 12px">
+
+<!-- title bar -->
+<div style="height: 52px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #B7AC97; color: #2A2320">
+<div style="display: flex; gap: 8px" aria-hidden="true"><span style="width: 12px; height: 12px; border-radius: 6px; background: #E0604F"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #E3B341"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #63A356"></span></div>
+<div style="font-weight: 700; font-size: 14px; margin-left: 8px">Night Courier</div>
+<div style="color: #4B4038">main</div>
+<div style="flex: 1"></div>
+<button style="height: 32px; padding: 0 12px; border-radius: 6px; background: #CBC1AE; font-weight: 500">C64, PAL</button>
+<button style="height: 32px; padding: 0 12px; border-radius: 6px; background: #CBC1AE; font-weight: 500">Kick Assembler</button>
+<div style="display: flex; gap: 2px">
+<button style="height: 32px; padding: 0 16px; border-radius: 6px 0 0 6px; background: #352879; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="#FFFFFF"></path></svg>Run in VICE</button>
+<button style="height: 32px; padding: 0 16px; border-radius: 0 6px 6px 0; background: #352879; color: #FFFFFF; font-weight: 600">Send to C64 Ultimate</button>
+</div>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex">
+
+<!-- rail -->
+<nav aria-label="Workspaces" style="width: 76px; flex: none; background: #A3977F; color: #2A2320; display: flex; flex-direction: column; gap: 6px; padding: 12px 8px; box-sizing: border-box; font-size: 12px; font-weight: 600">
+<a href="Main.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L1 8L6 14M14 2L19 8L14 14"></path></svg>Code</a>
+<a href="Sprites.dc.html" aria-current="page" style="height: 56px; border-radius: 6px; background: #3A302B; color: #F4EEE2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path d="M4 0h4v4h4V0h4v4h4v8h-4v4h-4v-4H8v4H4v-4H0V4h4z"></path></svg>Sprites</a>
+<a href="Map.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="16" viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M0 0h8v7H0zM10 0h8v7h-8zM0 9h8v7H0zM10 9h8v7h-8z"></path></svg>Map</a>
+<a href="Debug.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 3h16M1 8h10M1 13h16"></path><circle cx="14" cy="8" r="2.5" fill="currentColor" stroke="none"></circle></svg>Debug</a>
+<a href="Agent.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1h18v14H1zM5 5l3 3l-3 3M10 11h5"></path></svg>Agent</a>
+</nav>
+
+
+<!-- sprites -->
+<div style="width: 176px; flex: none; background: #2B2421; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<b style="font-size: 15px">courier.sprites</b>
+<sc-for list="{{sheet}}" as="s" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 12px; padding: 6px; border-radius: 6px; background: {{s.bg}}"><svg width="60" height="52" viewBox="0 0 24 21" style="background: #000000; border-radius: 3px" shape-rendering="crispEdges" aria-hidden="true"><path d="{{s.a}}" fill="{{s.ca}}"></path><path d="{{s.b}}" fill="{{s.cb}}"></path><path d="{{s.c}}" fill="{{s.cc}}"></path></svg><span>{{s.name}}</span></div></sc-for>
+<div style="flex: 1"></div>
+<div style="color: #C6BAA9; line-height: 1.5">5 sprites, 9 frames, 576 bytes at $2000</div>
+</div>
+<!-- editor -->
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 20px 24px; box-sizing: border-box; gap: 18px">
+<div style="width: 724px; display: flex; align-items: center; gap: 8px">
+<b style="font-size: 18px; flex: 1">Courier, frame {{frameNo}} of 4</b>
+<button onClick="{{flip}}" style="height: 34px; padding: 0 14px; border-radius: 6px; background: #453A34">Flip</button>
+<button onClick="{{shiftL}}" style="height: 34px; padding: 0 14px; border-radius: 6px; background: #453A34">Shift left</button>
+<button onClick="{{shiftR}}" style="height: 34px; padding: 0 14px; border-radius: 6px; background: #453A34">Shift right</button>
+<button onClick="{{undo}}" style="height: 34px; padding: 0 14px; border-radius: 6px; background: #453A34">Undo</button>
+</div>
+<div style="width: 724px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1px; background: #453A34; border: 1px solid #453A34">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="252"><button aria-label="{{c.label}}" onMouseDown="{{c.paint}}" onMouseEnter="{{c.drag}}" onClick="{{c.key}}" style="height: 27px; background: {{c.bg}}"></button></sc-for>
+</div>
+<div style="width: 724px; display: flex; gap: 12px; align-items: center">
+<sc-for list="{{frames}}" as="f" hint-placeholder-count="4"><button onClick="{{f.pick}}" aria-label="{{f.label}}" style="padding: 5px; border-radius: 6px; background: {{f.bg}}"><svg width="84" height="73" viewBox="0 0 24 21" style="background: #000000; border-radius: 3px; display: block" shape-rendering="crispEdges" aria-hidden="true"><path d="{{f.a}}" fill="{{c1}}"></path><path d="{{f.b}}" fill="{{c2}}"></path><path d="{{f.c}}" fill="{{c3}}"></path></svg></button></sc-for>
+<div style="flex: 1"></div><button onClick="{{play}}" style="height: 40px; padding: 0 18px; border-radius: 6px; background: #6C5EB5; color: #FFFFFF; font-weight: 600">{{playLabel}}</button>
+</div>
+</div>
+<!-- right -->
+<div style="width: 384px; flex: none; background: #2B2421; border-left: 1px solid #453A34; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 15px">Draw with</b>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{inks}}" as="k" hint-placeholder-count="4"><button onClick="{{k.pick}}" style="border-radius: 6px; background: {{k.bg}}; padding: 6px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; text-align: left"><span style="height: 26px; border-radius: 3px; background: {{k.c}}; box-shadow: inset 0 0 0 1px #8A7C6E"></span><span>{{k.name}}</span></button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px"><sc-for list="{{vic}}" as="v" hint-placeholder-count="16"><button aria-label="{{v.name}}" onClick="{{v.pick}}" style="height: 24px; background: {{v.c}}; box-shadow: inset 0 0 0 1px #5C5048"></button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 15px">In the running game</b><svg width="352" height="249" viewBox="0 0 384 272" role="img" aria-label="Night Courier running: a small ship flying over a city at night" style="border-radius: 6px; flex: none" shape-rendering="crispEdges">
+<rect width="384" height="272" fill="#6C5EB5"></rect>
+<rect x="32" y="36" width="320" height="200" fill="#000000"></rect>
+<path d="M60 70h2v2h-2zM112 84h2v2h-2zM150 62h2v2h-2zM206 92h2v2h-2zM246 66h2v2h-2zM300 88h2v2h-2zM330 64h2v2h-2zM84 112h2v2h-2zM182 116h2v2h-2zM276 120h2v2h-2z" fill="#959595"></path>
+<path d="M296 72h16v4h4v16h-4v4h-16v-4h-4V76h4z" fill="#B8C76F"></path>
+<path d="M32 212V164h16v-16h24v24h16v-32h8v-8h16v40h24v-24h32v16h16v-40h24v48h16v-24h24v-8h8v-8h8v40h24v-32h32v24h16v-16h16v64z" fill="#352879"></path>
+<path d="M32 212v-24h24v-16h16v24h32v-32h24v24h16v-8h40v16h24v-24h16v-8h8v32h32v-16h24v16h16v-32h24v24h24v24z" fill="#444444"></path>
+<path d="M108 172h4v4h-4zM116 172h4v4h-4zM108 184h4v4h-4zM156 188h4v4h-4zM164 196h4v4h-4zM212 172h4v4h-4zM220 184h4v4h-4zM260 188h4v4h-4zM308 180h4v4h-4zM316 188h4v4h-4zM60 180h4v4h-4zM60 192h4v4h-4z" fill="#B8C76F"></path>
+<path d="M32 212h320v24H32z" fill="#588D43"></path><path d="M32 212h320v4H32z" fill="#9AD284"></path>
+<g transform="translate(112 104)"><path d="{{ship1}}" fill="{{c1}}"></path><path d="{{ship2}}" fill="{{c2}}"></path><path d="{{ship3}}" fill="{{c3}}"></path></g>
+<path d="M150 118h10v2h-10zM172 118h10v2h-10z" fill="#FFFFFF"></path>
+<text x="40" y="51" fill="#FFFFFF" style="font-family: 'Press Start 2P', monospace; font-size: 8px">SCORE 004200</text><text x="264" y="51" fill="#B8C76F" style="font-family: 'Press Start 2P', monospace; font-size: 8px">MAIL 3/8</text>
+</svg></div>
+<div style="display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1"><div style="display: flex; justify-content: space-between"><b style="font-size: 15px">Kick Assembler data</b><span style="color: #C6BAA9">live</span></div>
+<div style="background: #211C1A; border-radius: 6px; padding: 10px 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 17px; white-space: pre; overflow: hidden; flex: 1"><span style="color: #E8DC7A">courier_{{frameNo}}:</span><div style="color: #F0A27A">{{bytes}}</div></div></div>
+</div>
+
+</div>
+<div style="height: 28px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 16px; background: #3A302B; color: #DDD3C4; font-size: 12px"><span>Multicolour, 12 by 21 pixels</span><span>Bank 0, pointer $80</span><span style="flex: 1"></span><span>Changes appear in VICE straight away</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p);
+const s = ['............','............','............','11..........','121.........','1221........','12221.......','122221111...','12222222211.','3.1222233221','331222233321','3.1222222221','.1222222211.','.11111111...','..12221.....','.12221......','.1221.......','.111........','............','............','............'];
+const flame = [['3.','33','3.'],['..','3.','..'],['3.','3.','3.'],['.3','33','.3']];
+this.state = { f: 0, ink: '2', undo: [], play: false, col: [0, 15, 3, 7], frames: flame.map((fl) => s.map((r, y) => y > 8 && y < 12 ? fl[y - 9] + r.slice(2) : r)) }; }
+componentWillUnmount() { clearInterval(this.t); }
+edit(fn) { this.setState((st) => ({ undo: [...st.undo.slice(-30), st.frames], frames: st.frames.map((fr, i) => i === st.f ? fr.map(fn) : fr) })); }
+put(x, y) { const k = this.state.ink; if (this.state.frames[this.state.f][y][x] !== k) this.edit((r, i) => i === y ? r.slice(0, x) + k + r.slice(x + 1) : r); }
+renderVals() {
+const st = this.state, fr = st.frames[st.f], V = ["#000000", "#FFFFFF", "#68372B", "#70A4B2", "#6F3D86", "#588D43", "#352879", "#B8C76F", "#6F4F25", "#433900", "#9A6759", "#444444", "#6C6C6C", "#9AD284", "#6C5EB5", "#959595"], N = ["black", "white", "red", "cyan", "purple", "green", "blue", "yellow", "orange", "brown", "light red", "dark grey", "grey", "light green", "light blue", "light grey"];
+const bits = (rows, k) => rows.map((r, y) => [...r].map((c, x) => c === k ? 'M' + x * 2 + ' ' + y + 'h2v1h-2z' : '').join('')).join('') || 'M0 0';
+const C = st.col.map((i) => V[i]);
+const idx = { '.': 0, 1: 1, 2: 2, 3: 3 };
+const cells = fr.flatMap((r, y) => [...r].map((c, x) => ({ label: 'Pixel ' + (x + 1) + ', ' + (y + 1), bg: c === '.' ? ((x + y) % 2 ? '#0B0908' : '#141110') : C[idx[c]], paint: () => this.put(x, y), key: () => this.put(x, y), drag: (e) => { if (e.buttons === 1) this.put(x, y); } })));
+const other = {
+drone: ['','','','','','....1111','...122221','..12233221','.1222332221','122222222221','.1222222221','..11111111','...3....3'],
+parcel: ['','','','','','..11111111','..12223221','..12223221','..13333331','..12223221','..12223221','..11111111'],
+spark: ['','','','','','','.....3','...3.3.3','....323','..3323233','....323','...3.3.3','.....3'],
+bird: ['','','','','','11........11','1221....1221','.1221..1221','..12211221','....1221','.....11'] };
+const mk = (name, rows, cs) => ({ name, a: bits(rows, '1'), b: bits(rows, '2'), c: bits(rows, '3'), ca: cs[0], cb: cs[1], cc: cs[2], bg: 'transparent' });
+const sheet = [{ ...mk('Courier', fr, [C[1], C[2], C[3]]), bg: '#453A34' }, mk('Drone', other.drone, [C[1], V[10], C[3]]), mk('Parcel', other.parcel, [C[1], V[8], C[3]]), mk('Spark', other.spark, [C[1], V[1], C[3]]), mk('Owl', other.bird, [C[1], V[14], C[3]])];
+const frames = st.frames.map((f, i) => ({ label: 'Frame ' + (i + 1), bg: i === st.f ? '#6C5EB5' : '#3A302B', a: bits(f, '1'), b: bits(f, '2'), c: bits(f, '3'), pick: () => this.setState({ f: i }) }));
+const inks = [['.', 'Clear'], ['1', '$d025'], ['2', 'Sprite'], ['3', '$d026']].map(([k, name]) => ({ name, c: C[idx[k]], bg: st.ink === k ? '#6C5EB5' : '#3A302B', pick: () => this.setState({ ink: k }) }));
+const vic = V.map((c, i) => ({ c, name: N[i], pick: () => { const k = idx[st.ink]; if (k) this.setState({ col: st.col.map((o, j) => j === k ? i : o) }); } }));
+const hex = (r) => [0, 4, 8].map((o) => '$' + [...r.slice(o, o + 4)].reduce((n, c) => n * 4 + idx[c], 0).toString(16).padStart(2, '0')).join(',');
+const bytes = Array.from({ length: 11 }, (_, i) => '  .byte ' + hex(fr[i * 2]) + (fr[i * 2 + 1] ? ', ' + hex(fr[i * 2 + 1]) : ', $00')).join('\n');
+return { cells, sheet, frames, inks, vic, bytes, c1: C[1], c2: C[2], c3: C[3], ship1: bits(fr, '1'), ship2: bits(fr, '2'), ship3: bits(fr, '3'), frameNo: st.f + 1, playLabel: st.play ? 'Stop' : 'Play',
+flip: () => this.edit((r) => [...r].reverse().join('')), shiftL: () => this.edit((r) => r.slice(1) + r[0]), shiftR: () => this.edit((r) => r[11] + r.slice(0, 11)),
+undo: () => st.undo.length && this.setState({ frames: st.undo[st.undo.length - 1], undo: st.undo.slice(0, -1) }),
+play: () => { clearInterval(this.t); if (!st.play) this.t = setInterval(() => this.setState((s) => ({ f: (s.f + 1) % 4 })), 120); this.setState({ play: !st.play }); } };
+}
+}
+</script>
+</body>
+</html>

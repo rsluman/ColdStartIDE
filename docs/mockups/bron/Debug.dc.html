@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Debug</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid #6C5EB5;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #211C1A; color: #EDE6DA; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 13px; border-radius: 12px">
+
+<!-- title bar -->
+<div style="height: 52px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #B7AC97; color: #2A2320">
+<div style="display: flex; gap: 8px" aria-hidden="true"><span style="width: 12px; height: 12px; border-radius: 6px; background: #E0604F"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #E3B341"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #63A356"></span></div>
+<div style="font-weight: 700; font-size: 14px; margin-left: 8px">Night Courier</div>
+<div style="color: #4B4038">main</div>
+<div style="flex: 1"></div>
+<button style="height: 32px; padding: 0 12px; border-radius: 6px; background: #CBC1AE; font-weight: 500">C64, PAL</button>
+<button style="height: 32px; padding: 0 12px; border-radius: 6px; background: #CBC1AE; font-weight: 500">Kick Assembler</button>
+<div style="display: flex; gap: 2px">
+<button style="height: 32px; padding: 0 16px; border-radius: 6px 0 0 6px; background: #352879; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="#FFFFFF"></path></svg>Run in VICE</button>
+<button style="height: 32px; padding: 0 16px; border-radius: 0 6px 6px 0; background: #352879; color: #FFFFFF; font-weight: 600">Send to C64 Ultimate</button>
+</div>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex">
+
+<!-- rail -->
+<nav aria-label="Workspaces" style="width: 76px; flex: none; background: #A3977F; color: #2A2320; display: flex; flex-direction: column; gap: 6px; padding: 12px 8px; box-sizing: border-box; font-size: 12px; font-weight: 600">
+<a href="Main.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L1 8L6 14M14 2L19 8L14 14"></path></svg>Code</a>
+<a href="Sprites.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path d="M4 0h4v4h4V0h4v4h4v8h-4v4h-4v-4H8v4H4v-4H0V4h4z"></path></svg>Sprites</a>
+<a href="Map.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="16" viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M0 0h8v7H0zM10 0h8v7h-8zM0 9h8v7H0zM10 9h8v7h-8z"></path></svg>Map</a>
+<a href="Debug.dc.html" aria-current="page" style="height: 56px; border-radius: 6px; background: #3A302B; color: #F4EEE2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 3h16M1 8h10M1 13h16"></path><circle cx="14" cy="8" r="2.5" fill="currentColor" stroke="none"></circle></svg>Debug</a>
+<a href="Agent.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1h18v14H1zM5 5l3 3l-3 3M10 11h5"></path></svg>Agent</a>
+</nav>
+
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="flex: none; display: flex; align-items: center; gap: 8px; padding: 12px 18px; background: #2B2421; border-bottom: 1px solid #453A34">
+<button onClick="{{reset}}" style="height: 34px; padding: 0 16px; border-radius: 6px; background: #6C5EB5; font-weight: 600">Continue</button><button onClick="{{back}}" style="height: 34px; padding: 0 16px; border-radius: 6px; background: #453A34; font-weight: 600">Step back</button><button onClick="{{step}}" style="height: 34px; padding: 0 16px; border-radius: 6px; background: #453A34; font-weight: 600">Step</button>
+<div style="flex: 1"></div><span style="color: #E8DC7A; font-weight: 600">{{why}}</span></div>
+<div style="padding: 10px 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 21px">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="19"><div style="display: flex; height: 21px; background: {{l.bg}}; white-space: pre">
+<span style="width: 28px; flex: none; display: flex; align-items: center; justify-content: center"><sc-if value="{{l.bp}}" hint-placeholder-val="{{ false }}"><span style="width: 11px; height: 11px; border-radius: 6px; background: #E0604F"></span></sc-if></span>
+<span style="width: 58px; flex: none; color: #A99C8D">{{l.ad}}</span><span style="width: 92px; flex: none; color: #A99C8D">{{l.by}}</span>
+<span style="flex: 1; min-width: 0"><sc-for list="{{l.t}}" as="s" hint-placeholder-count="3"><span style="color: {{s.c}}">{{s.x}}</span></sc-for></span>
+<span style="width: 190px; flex: none; color: #E8DC7A">{{l.note}}</span></div></sc-for></div>
+<div style="flex: 1; min-height: 0; background: #2B2421; border-top: 1px solid #453A34; padding: 14px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 14px; align-items: baseline"><b style="font-size: 15px">Memory at $0810</b><span style="color: #C6BAA9">the next instruction is highlighted</span></div>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 27px"><sc-for list="{{dump}}" as="r" hint-placeholder-count="6"><div style="display: flex; gap: 0"><span style="width: 64px; color: #A99C8D">{{r.ad}}</span><sc-for list="{{r.b}}" as="b" hint-placeholder-count="16"><span style="width: 32px; text-align: center; background: {{b.bg}}; color: {{b.c}}">{{b.x}}</span></sc-for></div></sc-for></div>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 14px"><b>Rewind</b><div style="flex: 1; height: 48px; position: relative; background: #453A34; border-radius: 4px; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 92%; background: #352879"></span><span style="position: absolute; left: 31%; top: 0; bottom: 0; width: 3px; background: #E0604F"></span><span style="position: absolute; left: 67%; top: 0; bottom: 0; width: 3px; background: #E0604F"></span><span style="position: absolute; left: 92%; top: 0; bottom: 0; width: 3px; background: #E8DC7A"></span></div><span>last 10 seconds</span></div>
+</div></div>
+<div style="width: 420px; flex: none; background: #2B2421; border-left: 1px solid #453A34; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<svg width="388" height="275" viewBox="0 0 384 272" role="img" aria-label="Night Courier running: a small ship flying over a city at night" style="border-radius: 6px; flex: none" shape-rendering="crispEdges">
+<rect width="384" height="272" fill="#6C5EB5"></rect>
+<rect x="32" y="36" width="320" height="200" fill="#000000"></rect>
+<path d="M60 70h2v2h-2zM112 84h2v2h-2zM150 62h2v2h-2zM206 92h2v2h-2zM246 66h2v2h-2zM300 88h2v2h-2zM330 64h2v2h-2zM84 112h2v2h-2zM182 116h2v2h-2zM276 120h2v2h-2z" fill="#959595"></path>
+<path d="M296 72h16v4h4v16h-4v4h-16v-4h-4V76h4z" fill="#B8C76F"></path>
+<path d="M32 212V164h16v-16h24v24h16v-32h8v-8h16v40h24v-24h32v16h16v-40h24v48h16v-24h24v-8h8v-8h8v40h24v-32h32v24h16v-16h16v64z" fill="#352879"></path>
+<path d="M32 212v-24h24v-16h16v24h32v-32h24v24h16v-8h40v16h24v-24h16v-8h8v32h32v-16h24v16h16v-32h24v24h24v24z" fill="#444444"></path>
+<path d="M108 172h4v4h-4zM116 172h4v4h-4zM108 184h4v4h-4zM156 188h4v4h-4zM164 196h4v4h-4zM212 172h4v4h-4zM220 184h4v4h-4zM260 188h4v4h-4zM308 180h4v4h-4zM316 188h4v4h-4zM60 180h4v4h-4zM60 192h4v4h-4z" fill="#B8C76F"></path>
+<path d="M32 212h320v24H32z" fill="#588D43"></path><path d="M32 212h320v4H32z" fill="#9AD284"></path>
+<g transform="translate({{sx}} 104)"><path d="{{ship1}}" fill="#959595"></path><path d="{{ship2}}" fill="#70A4B2"></path><path d="{{ship3}}" fill="#B8C76F"></path></g>
+<path d="M150 118h10v2h-10zM172 118h10v2h-10z" fill="#FFFFFF"></path>
+<text x="40" y="51" fill="#FFFFFF" style="font-family: 'Press Start 2P', monospace; font-size: 8px">SCORE 004200</text><text x="264" y="51" fill="#B8C76F" style="font-family: 'Press Start 2P', monospace; font-size: 8px">MAIL 3/8</text>
+<rect y="{{beamY}}" width="384" height="40" fill="#211C1A" fill-opacity="0.55"></rect><rect y="{{beamY}}" width="384" height="2" fill="#E8DC7A"></rect><rect x="{{beamX}}" y="{{beamTop}}" width="8" height="8" fill="#FFFFFF"></rect></svg>
+<div style="display: flex; justify-content: space-between"><span>Beam at line <b>249</b>, cycle <b>{{cycle}}</b></span><span style="color: #C6BAA9">below it: previous frame</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{regs}}" as="r" hint-placeholder-count="5"><div style="background: {{r.bg}}; border-radius: 6px; padding: 8px 10px"><div style="color: #DDD3C4">{{r.n}}</div><div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 19px; font-weight: 700">{{r.v}}</div></div></sc-for></div>
+<div style="display: flex; align-items: center; gap: 12px"><b>Flags</b><div style="display: flex; gap: 4px; font-family: 'JetBrains Mono', ui-monospace, monospace"><sc-for list="{{flags}}" as="f" hint-placeholder-count="8"><span style="width: 30px; height: 28px; line-height: 28px; text-align: center; border-radius: 4px; background: {{f.bg}}; color: {{f.c}}">{{f.n}}</span></sc-for></div></div>
+<div style="display: flex; flex-direction: column"><b style="font-size: 15px; padding-bottom: 8px">Called from</b>
+<sc-for list="{{calls}}" as="c" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid #453A34; font-family: 'JetBrains Mono', ui-monospace, monospace"><span>{{c.n}}</span><span style="color: #C6BAA9">{{c.a}}</span></div></sc-for></div>
+<div style="display: flex; flex-direction: column"><b style="font-size: 15px; padding-bottom: 8px">Sprite 0</b>
+<div style="display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid #453A34"><span>X position, $d000</span><b style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #F0A27A">{{shipX}}</b></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid #453A34"><span>Joystick, port 2</span><b>left</b></div></div>
+</div>
+
+</div>
+<div style="height: 28px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 16px; background: #3A302B; color: #DDD3C4; font-size: 12px"><span>Paused</span><span>2 breakpoints hit in the last 10 seconds</span><span style="flex: 1"></span><span>Same controls work on VICE and the C64 Ultimate</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+state = { i: 0 };
+renderVals() {
+const ship = ['','','','11..........','121.........','1221........','12221.......','122221111...','12222222211.','3.1222233221','331222233321','3.1222222221','.1222222211.','.11111111...','..12221.....','.12221......','.1221.......','.111........'];
+const bits = (k) => ship.map((r, y) => [...r].map((c, x) => c === k ? 'M' + x * 2 + ' ' + y + 'h2v1h-2z' : '').join('')).join('');
+const col = (w) => /^\/\//.test(w) ? '#A99C8D' : /^"/.test(w) ? '#A5D38A' : /^\./.test(w) ? '#8FD0C4' : /^#?\$|^#/.test(w) ? '#F0A27A' : /^(asl|inc|dec|jsr|jmp|lda|lsr|bcs|rts)$/.test(w) ? '#A9A0F5' : /:$/.test(w) || /^[A-Z_]{3,}$/.test(w) ? '#E8DC7A' : '#EDE6DA';
+const S = [
+{ pc: 0x858, ln: 43, a: '0f', p: 0x24, sp: 'ee', x: 0x68, cy: 20, why: 'Paused at the breakpoint on line 43' },
+{ pc: 0x85b, ln: 44, a: '0f', p: 0x24, sp: 'ee', x: 0x67, cy: 26, why: 'The ship moved one pixel left' },
+{ pc: 0x85c, ln: 45, a: '07', p: 0x25, sp: 'ee', x: 0x67, cy: 28, why: 'Carry is set: right is not pressed' },
+{ pc: 0x861, ln: 47, a: '07', p: 0x25, sp: 'ee', x: 0x67, cy: 31, why: 'Branch taken' },
+{ pc: 0x847, ln: 33, a: '07', p: 0x25, sp: 'f0', x: 0x67, cy: 37, why: 'Back in the interrupt' }];
+const i = this.state.i, s = S[i], o = S[Math.max(0, i - 1)];
+const src = [[29, '083e', '', 'irq:'],[30, '083e', '0e 19 d0', '        asl $d019'],[31, '0841', 'ee 20 d0', '        inc $d020'],[32, '0844', '20 50 08', '        jsr moveShip'],[33, '0847', '20 62 08', '        jsr scrollMap'],[34, '084a', 'ce 20 d0', '        dec $d020'],[35, '084d', '4c 31 ea', '        jmp $ea31'],[36, '', '', ''],[37, '0850', '', 'moveShip:'],[38, '0850', 'ad 00 dc', '        lda $dc00'],[39, '0853', '4a', '        lsr'],[40, '0854', '4a', '        lsr'],[41, '0855', '4a', '        lsr'],[42, '0856', 'b0 03', '        bcs !+'],[43, '0858', 'ce 00 d0', '        dec SHIP_X'],[44, '085b', '4a', '!:      lsr'],[45, '085c', 'b0 03', '        bcs !+'],[46, '085e', 'ee 00 d0', '        inc SHIP_X'],[47, '0861', '60', '!:      rts']];
+const notes = { 43: 'SHIP_X = $' + s.x.toString(16), 44: 'A = $' + s.a, 45: s.p & 1 ? 'carry set' : '' , 47: '', 33: '' };
+const lines = src.map(([n, ad, by, x]) => ({ ad, by, bp: n === 43, bg: n === s.ln ? '#4A4380' : 'transparent', note: n === s.ln ? notes[n] || '' : '', t: (x.match(/\s+|[^\s]+/g) || []).map((w) => ({ x: w, c: col(w) })) }));
+const B = '78 a9 7f 8d 0d dc ad 0d dc a9 01 8d 1a d0 a9 f8 8d 12 d0 ad 11 d0 29 7f 8d 11 d0 a9 3e 8d 14 03 a9 08 8d 15 03 a9 01 8d 15 d0 58 4c 3b 08 0e 19 d0 ee 20 d0 20 50 08 20 62 08 ce 20 d0 4c 31 ea ad 00 dc 4a 4a 4a b0 03 ce 00 d0 4a b0 03 ee 00 d0 60 a5 02 38 e9 01 29 07 85 02 60 00 00 00 00'.split(' ');
+const len = { 0x858: 3, 0x85b: 1, 0x85c: 2, 0x861: 1, 0x847: 3 }[s.pc];
+const dump = [0, 1, 2, 3, 4, 5].map((r) => ({ ad: '$0' + (0x810 + r * 16).toString(16), b: B.slice(r * 16, r * 16 + 16).map((x, k) => { const at = 0x810 + r * 16 + k, on = at >= s.pc && at < s.pc + len; return { x, bg: on ? '#6C5EB5' : 'transparent', c: on ? '#FFFFFF' : x === '00' ? '#A99C8D' : '#EDE6DA' }; }) }));
+const h4 = (n) => n.toString(16).padStart(4, '0');
+const R = (n, v, w) => ({ n, v, bg: i && v !== w ? '#6C5EB5' : '#3A302B' });
+return { ship1: bits('1'), ship2: bits('2'), ship3: bits('3'), lines, dump, why: s.why, cycle: s.cy, beamY: 234, beamTop: 231, beamX: s.cy * 6, sx: s.x + 8, shipX: '$' + s.x.toString(16),
+regs: [R('PC', h4(s.pc), h4(o.pc)), R('A', s.a, o.a), R('X', 'f0', 'f0'), R('Y', '00', '00'), R('SP', s.sp, o.sp)],
+flags: [...'NV-BDIZC'].map((n, k) => { const on = s.p >> (7 - k) & 1; return { n, bg: on ? '#E8DC7A' : '#3A302B', c: on ? '#211C1A' : '#C6BAA9' }; }),
+calls: [...(i < 4 ? [{ n: 'moveShip', a: 'line ' + s.ln }] : []), { n: 'irq', a: i < 4 ? 'line 32' : 'line 33' }, { n: 'main loop', a: '$083b' }],
+step: () => this.setState({ i: Math.min(4, i + 1) }), back: () => this.setState({ i: Math.max(0, i - 1) }), reset: () => this.setState({ i: 0 }) };
+}
+}
+</script>
+</body>
+</html>

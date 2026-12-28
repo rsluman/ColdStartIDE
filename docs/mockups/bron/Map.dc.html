@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid #6C5EB5;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #211C1A; color: #EDE6DA; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 13px; border-radius: 12px">
+
+<!-- title bar -->
+<div style="height: 52px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #B7AC97; color: #2A2320">
+<div style="display: flex; gap: 8px" aria-hidden="true"><span style="width: 12px; height: 12px; border-radius: 6px; background: #E0604F"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #E3B341"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #63A356"></span></div>
+<div style="font-weight: 700; font-size: 14px; margin-left: 8px">Night Courier</div>
+<div style="color: #4B4038">main</div>
+<div style="flex: 1"></div>
+<button style="height: 32px; padding: 0 12px; border-radius: 6px; background: #CBC1AE; font-weight: 500">C64, PAL</button>
+<button style="height: 32px; padding: 0 12px; border-radius: 6px; background: #CBC1AE; font-weight: 500">Kick Assembler</button>
+<div style="display: flex; gap: 2px">
+<button style="height: 32px; padding: 0 16px; border-radius: 6px 0 0 6px; background: #352879; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="#FFFFFF"></path></svg>Run in VICE</button>
+<button style="height: 32px; padding: 0 16px; border-radius: 0 6px 6px 0; background: #352879; color: #FFFFFF; font-weight: 600">Send to C64 Ultimate</button>
+</div>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex">
+
+<!-- rail -->
+<nav aria-label="Workspaces" style="width: 76px; flex: none; background: #A3977F; color: #2A2320; display: flex; flex-direction: column; gap: 6px; padding: 12px 8px; box-sizing: border-box; font-size: 12px; font-weight: 600">
+<a href="Main.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L1 8L6 14M14 2L19 8L14 14"></path></svg>Code</a>
+<a href="Sprites.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path d="M4 0h4v4h4V0h4v4h4v8h-4v4h-4v-4H8v4H4v-4H0V4h4z"></path></svg>Sprites</a>
+<a href="Map.dc.html" aria-current="page" style="height: 56px; border-radius: 6px; background: #3A302B; color: #F4EEE2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="16" viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M0 0h8v7H0zM10 0h8v7h-8zM0 9h8v7H0zM10 9h8v7h-8z"></path></svg>Map</a>
+<a href="Debug.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 3h16M1 8h10M1 13h16"></path><circle cx="14" cy="8" r="2.5" fill="currentColor" stroke="none"></circle></svg>Debug</a>
+<a href="Agent.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1h18v14H1zM5 5l3 3l-3 3M10 11h5"></path></svg>Agent</a>
+</nav>
+
+
+<!-- tiles -->
+<div style="width: 216px; flex: none; background: #2B2421; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<b style="font-size: 15px">Tiles</b>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="15"><button onClick="{{t.pick}}" style="padding: 4px 4px 5px; border-radius: 6px; background: {{t.bg}}; font-size: 12px"><svg width="48" height="48" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" style="display: block; margin: 0 auto 4px; border-radius: 2px"><sc-for list="{{t.layers}}" as="y" hint-placeholder-count="2"><path d="{{y.d}}" fill="{{y.c}}"></path></sc-for></svg>{{t.name}}</button></sc-for>
+</div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 18px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 18px; flex: 1">city.map</b>
+<button onClick="{{undo}}" style="height: 34px; padding: 0 14px; border-radius: 6px; background: #453A34">Undo</button>
+<button onClick="{{grid}}" aria-pressed="{{gridOn}}" style="height: 34px; padding: 0 14px; border-radius: 6px; background: #453A34">Grid</button>
+<button onClick="{{solid}}" aria-pressed="{{solidOn}}" style="height: 34px; padding: 0 14px; border-radius: 6px; background: {{solidBg}}">Show solid tiles</button></div>
+<button onClick="{{place}}" aria-label="Map, click to place the selected tile" style="display: block; line-height: 0; border-radius: 4px; overflow: hidden; cursor: crosshair"><svg width="800" height="480" viewBox="0 0 200 120" shape-rendering="crispEdges" aria-hidden="true"><path d="{{m0}}" fill="#000000"></path><path d="{{m1}}" fill="#959595"></path><path d="{{m2}}" fill="#352879"></path><path d="{{m3}}" fill="#B8C76F"></path><path d="{{m4}}" fill="#6C5EB5"></path><path d="{{m5}}" fill="#9A6759"></path><path d="{{m6}}" fill="#444444"></path><path d="{{m7}}" fill="#6F4F25"></path><path d="{{m8}}" fill="#70A4B2"></path><path d="{{m9}}" fill="#FFFFFF"></path><path d="{{m10}}" fill="#9AD284"></path><path d="{{m11}}" fill="#588D43"></path><path d="{{solidPath}}" fill="#F0A27A" fill-opacity="0.45"></path><path d="{{gridPath}}" stroke="#EDE6DA" stroke-opacity="0.22" stroke-width="0.25"></path></svg></button>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between"><b style="font-size: 15px">Whole level</b><span style="color: #C6BAA9">256 by 15 tiles, 3.8 KB</span></div>
+<svg width="800" height="190" preserveAspectRatio="none" viewBox="0 0 800 72" shape-rendering="crispEdges" role="img" aria-label="Overview of the whole level with the visible part marked" style="border-radius: 4px; background: #000000"><path d="{{mini}}" fill="#352879"></path><path d="{{mini2}}" fill="#444444"></path><rect y="62" width="800" height="10" fill="#588D43"></rect><rect x="1" y="1" width="78" height="70" fill="none" stroke="#E8DC7A" stroke-width="2"></rect><path d="M210 56h5v6h-5zM336 56h5v6h-5zM470 56h5v6h-5zM598 56h5v6h-5zM728 56h5v6h-5z" fill="#9A6759"></path></svg></div>
+</div>
+<div style="width: 312px; flex: none; background: #2B2421; border-left: 1px solid #453A34; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="font-size: 15px">Tile: {{sel}}</b>
+<svg width="280" height="280" viewBox="0 0 8 8" shape-rendering="crispEdges" role="img" aria-label="Enlarged view of the selected tile" style="border-radius: 4px"><sc-for list="{{big}}" as="y" hint-placeholder-count="2"><path d="{{y.d}}" fill="{{y.c}}"></path></sc-for><path d="M1 0V8M2 0V8M3 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 5H8M0 6H8M0 7H8" stroke="#EDE6DA" stroke-opacity="0.12" stroke-width="0.03"></path><path d="M4 0V8M0 4H8" stroke="#E8DC7A" stroke-width="0.05"></path></svg>
+<span style="color: #C6BAA9">Four characters, 2 by 2</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 15px">Behaviour</b>
+<div style="display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid #453A34"><span>Ship can hit it</span><b>{{isSolid}}</b></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid #453A34"><span>Accepts mail</span><b>{{isMail}}</b></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid #453A34"><span>Used on this screen</span><b>{{used}}</b></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between"><b style="font-size: 15px">Character set</b><span style="color: #C6BAA9">52 of 256 used</span></div>
+<div style="display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 1px"><sc-for list="{{chars}}" as="c" hint-placeholder-count="256"><span style="height: 9px; background: {{c}}"></span></sc-for></div></div>
+</div>
+
+</div>
+<div style="height: 28px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 16px; background: #3A302B; color: #DDD3C4; font-size: 12px"><span>Click the map to place a tile</span><span>Charset $3000, map $4000</span><span style="flex: 1"></span><span>Changes appear in VICE straight away</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p);
+const W = 25, H = 15, g = Array.from({ length: H }, () => Array(W).fill('sky'));
+[[2,1],[7,2],[12,1],[17,3],[22,2],[5,4],[14,3],[20,0]].forEach(([x, y]) => { g[y][x] = 'star'; });
+const b = (x, w, top, wall) => { for (let i = x; i < x + w; i++) { for (let y = top; y < 13; y++) g[y][i] = y === top ? (wall ? 'ledge' : 'roof') : wall ? 'stone' : (i * 7 + y * 3) % 4 === 0 ? 'lit' : (i + y) % 3 === 0 ? 'dark' : 'wall'; } };
+b(0, 3, 7); b(4, 4, 4); b(9, 3, 6); b(13, 5, 3); b(19, 2, 7); b(22, 3, 5);
+b(2, 3, 10, 1); b(8, 3, 9, 1); b(17, 4, 10, 1);
+g[3][5] = 'mast'; g[2][15] = 'mast'; g[12][3] = 'door'; g[12][9] = 'shop'; g[11][9] = 'shop'; g[12][18] = 'door'; g[12][19] = 'shop'; g[12][12] = 'mail'; g[12][21] = 'lamp'; g[12][1] = 'dark';
+for (let x = 0; x < W; x++) { g[13][x] = 'grass'; g[14][x] = 'earth'; }
+this.state = { g, sel: 'mail', grid: true, solid: false, undo: [] }; }
+renderVals() {
+const T = {"sky": ["kkkkkkkk", "kkkkkkkk", "kkkkkkkk", "kkkkkkkk", "kkkkkkkk", "kkkkkkkk", "kkkkkkkk", "kkkkkkkk"], "star": ["kkkkkkkk", "kkkkkkkk", "kkkkkskk", "kkkkkkkk", "kkkkkkkk", "kkkkkkkk", "kkkkkkkk", "kkkkkkkk"], "wall": ["bbbbbbbb", "bbbbbbbb", "bbbbbbbb", "bbbbbbbb", "bbbbbbbb", "bbbbbbbb", "bbbbbbbb", "bbbbbbbb"], "lit": ["bbbbbbbb", "byybbyyb", "byybbyyb", "bbbbbbbb", "bbbbbbbb", "byybbyyb", "byybbyyb", "bbbbbbbb"], "dark": ["bbbbbbbb", "bkkbbkkb", "bkkbbkkb", "bbbbbbbb", "bbbbbbbb", "bkkbbyyb", "bkkbbyyb", "bbbbbbbb"], "roof": ["llllllll", "bbbbbbbb", "bbbbbbbb", "lblblblb", "bbbbbbbb", "bbbbbbbb", "bbbbbbbb", "bbbbbbbb"], "mast": ["kkkkkkkk", "kkkrkkkk", "kkkskkkk", "kkkskkkk", "kksssskk", "kkkskkkk", "kkkskkkk", "kkssskkk"], "stone": ["gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg"], "door": ["gggggggg", "ggooooog", "ggoyyoog", "ggoyyoog", "ggooooog", "ggooooog", "ggoooosg", "ggooooog"], "shop": ["gggggggg", "cccccccc", "wcwcwcwc", "ggyyyygg", "ggyyyygg", "ggyyyygg", "gggggggg", "gggggggg"], "ledge": ["ssssssss", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg"], "grass": ["NNNNNNNN", "NnNnnNnN", "nnnnnnnn", "nnnnnnnn", "nnnnnnnn", "nnnnnnnn", "nnnnnnnn", "nnnnnnnn"], "earth": ["oooooooo", "ooookooo", "oooooooo", "okoooooo", "oooooooo", "ooooooko", "oooooooo", "oookoooo"], "lamp": ["kkyyyykk", "kkyyyykk", "kkkssskk", "kkkkskkk", "kkkkskkk", "kkkkskkk", "kkkkskkk", "kkkssskk"], "mail": ["kkkkkkkk", "kkkkkkkk", "krrrrrrk", "krwwwwrk", "krrrrrrk", "krrrrrrk", "kkkggkkk", "kkkggkkk"]}, CM = {"k": "#000000", "s": "#959595", "b": "#352879", "y": "#B8C76F", "l": "#6C5EB5", "r": "#9A6759", "g": "#444444", "o": "#6F4F25", "c": "#70A4B2", "w": "#FFFFFF", "N": "#9AD284", "n": "#588D43"}, st = this.state, g = st.g, keys = Object.keys(CM);
+const run = (rows, k, ox, oy) => { let d = ''; rows.forEach((r, y) => { let x = 0; while (x < 8) { if (r[x] !== k) { x++; continue; } let e = x; while (r[e] === k) e++; d += 'M' + (ox + x) + ' ' + (oy + y) + 'h' + (e - x) + 'v1h-' + (e - x) + 'z'; x = e; } }); return d; };
+const layers = (n) => keys.map((k) => ({ c: CM[k], d: run(T[n], k, 0, 0) })).filter((l) => l.d);
+const out = {};
+keys.forEach((k, i) => { out['m' + i] = g.map((r, y) => r.map((n, x) => run(T[n], k, x * 8, y * 8)).join('')).join('') || 'M0 0'; });
+const hard = (n) => !['sky', 'star', 'lamp', 'mail'].includes(n);
+let solidPath = 'M0 0', gridPath = 'M0 0', mini = '', mini2 = '';
+if (st.solid) g.forEach((r, y) => r.forEach((n, x) => { if (hard(n)) solidPath += 'M' + x * 8 + ' ' + y * 8 + 'h8v8h-8z'; }));
+if (st.grid) { for (let x = 1; x < 25; x++) gridPath += 'M' + x * 8 + ' 0V120'; for (let y = 1; y < 15; y++) gridPath += 'M0 ' + y * 8 + 'H200'; }
+for (let i = 0; i < 52; i++) { const h = 18 + (i * 37 % 34), w = 9 + (i * 13 % 5); mini += 'M' + i * 15.4 + ' 62v-' + h + 'h' + w + 'v' + h + 'z'; if (i % 3) mini2 += 'M' + (i * 15.4 + 6) + ' 62v-' + (8 + i * 11 % 13) + 'h11V62z'; }
+const pal = ['#6C5EB5', '#959595', '#B8C76F', '#588D43', '#70A4B2'];
+return { ...out, solidPath, gridPath, mini, mini2, gridOn: st.grid, solidOn: st.solid, solidBg: st.solid ? '#6C5EB5' : '#453A34', big: layers(st.sel), sel: st.sel, isSolid: hard(st.sel) ? 'Yes' : 'No', isMail: st.sel === 'mail' ? 'Yes' : 'No', used: g.flat().filter((n) => n === st.sel).length,
+tiles: Object.keys(T).map((n) => ({ name: n, layers: layers(n), bg: n === st.sel ? '#6C5EB5' : '#3A302B', pick: () => this.setState({ sel: n }) })),
+chars: Array.from({ length: 256 }, (_, i) => i < 52 ? pal[(i * 7 + (i >> 2)) % 5] : '#453A34'),
+place: (e) => { const r = e.currentTarget.getBoundingClientRect(); if (!e.detail) return; const x = Math.floor((e.clientX - r.left) / r.width * 25), y = Math.floor((e.clientY - r.top) / r.height * 15); if (g[y] && g[y][x]) this.setState({ undo: [...st.undo.slice(-40), g], g: g.map((row, j) => j === y ? row.map((n, i) => i === x ? st.sel : n) : row) }); },
+undo: () => st.undo.length && this.setState({ g: st.undo[st.undo.length - 1], undo: st.undo.slice(0, -1) }),
+grid: () => this.setState({ grid: !st.grid }), solid: () => this.setState({ solid: !st.solid }) };
+}
+}
+</script>
+</body>
+</html>

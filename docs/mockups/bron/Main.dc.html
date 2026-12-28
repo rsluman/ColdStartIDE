@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Code</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid #6C5EB5;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #211C1A; color: #EDE6DA; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 13px; border-radius: 12px">
+
+<!-- title bar -->
+<div style="height: 52px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #B7AC97; color: #2A2320">
+<div style="display: flex; gap: 8px" aria-hidden="true"><span style="width: 12px; height: 12px; border-radius: 6px; background: #E0604F"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #E3B341"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #63A356"></span></div>
+<div style="font-weight: 700; font-size: 14px; margin-left: 8px">Night Courier</div>
+<div style="color: #4B4038">main</div>
+<div style="flex: 1"></div>
+<button style="height: 32px; padding: 0 12px; border-radius: 6px; background: #CBC1AE; font-weight: 500">C64, PAL</button>
+<button style="height: 32px; padding: 0 12px; border-radius: 6px; background: #CBC1AE; font-weight: 500">Kick Assembler</button>
+<div style="display: flex; gap: 2px">
+<button style="height: 32px; padding: 0 16px; border-radius: 6px 0 0 6px; background: #352879; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="#FFFFFF"></path></svg>Run in VICE</button>
+<button style="height: 32px; padding: 0 16px; border-radius: 0 6px 6px 0; background: #352879; color: #FFFFFF; font-weight: 600">Send to C64 Ultimate</button>
+</div>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex">
+
+<!-- rail -->
+<nav aria-label="Workspaces" style="width: 76px; flex: none; background: #A3977F; color: #2A2320; display: flex; flex-direction: column; gap: 6px; padding: 12px 8px; box-sizing: border-box; font-size: 12px; font-weight: 600">
+<a href="Main.dc.html" aria-current="page" style="height: 56px; border-radius: 6px; background: #3A302B; color: #F4EEE2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L1 8L6 14M14 2L19 8L14 14"></path></svg>Code</a>
+<a href="Sprites.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path d="M4 0h4v4h4V0h4v4h4v8h-4v4h-4v-4H8v4H4v-4H0V4h4z"></path></svg>Sprites</a>
+<a href="Map.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="16" viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M0 0h8v7H0zM10 0h8v7h-8zM0 9h8v7H0zM10 9h8v7h-8z"></path></svg>Map</a>
+<a href="Debug.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 3h16M1 8h10M1 13h16"></path><circle cx="14" cy="8" r="2.5" fill="currentColor" stroke="none"></circle></svg>Debug</a>
+<a href="Agent.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1h18v14H1zM5 5l3 3l-3 3M10 11h5"></path></svg>Agent</a>
+</nav>
+
+<!-- files -->
+<div style="width: 204px; flex: none; background: #2B2421; padding: 14px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 1px">
+<div style="padding: 0 8px 6px; color: #B8AB99; font-weight: 600">Source</div>
+<div style="padding: 6px 8px; border-radius: 5px; background: #453A34; font-weight: 600">main.asm</div>
+<div style="padding: 6px 8px">player.asm</div>
+<div style="padding: 6px 8px">scroll.asm</div>
+<div style="padding: 6px 8px">enemies.asm</div>
+<div style="padding: 6px 8px">hud.asm</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 1px">
+<div style="padding: 0 8px 6px; color: #B8AB99; font-weight: 600">Graphics and sound</div>
+<a href="Sprites.dc.html" style="padding: 6px 8px; display: flex; align-items: center; gap: 8px"><svg width="24" height="21" viewBox="0 0 24 21" style="background: #000000" aria-hidden="true"><path d="{{ship1}}" fill="#959595"></path><path d="{{ship2}}" fill="#70A4B2"></path><path d="{{ship3}}" fill="#B8C76F"></path></svg>courier.sprites</a>
+<a href="Map.dc.html" style="padding: 6px 8px; display: flex; align-items: center; gap: 8px"><svg width="24" height="21" viewBox="0 0 24 21" style="background: #352879" aria-hidden="true"><path d="M0 21V12h5V7h6v7h4V4h6v9h3v8z" fill="#6C5EB5"></path></svg>city.map</a>
+<div style="padding: 6px 8px; display: flex; align-items: center; gap: 8px"><svg width="24" height="21" viewBox="0 0 24 21" style="background: #433900" aria-hidden="true"><path d="M2 12v4M6 7v9M10 10v6M14 4v12M18 9v7M22 12v4" stroke="#B8C76F" stroke-width="2"></path></svg>theme.sid</div>
+</div>
+<div style="flex: 1"></div>
+<div style="padding: 0 8px; color: #B8AB99; line-height: 1.5">Every save turns graphics into Kick data with labels.</div>
+</div>
+
+<!-- editor -->
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="height: 36px; flex: none; display: flex; align-items: stretch; background: #2B2421; border-bottom: 1px solid #453A34">
+<div style="padding: 0 18px; display: flex; align-items: center; background: #211C1A; font-weight: 600">main.asm</div>
+<div style="padding: 0 18px; display: flex; align-items: center; color: #C6BAA9">player.asm</div>
+<div style="flex: 1"></div>
+<div style="padding: 0 14px; display: flex; align-items: center; color: #B8AB99">cycles</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 5px 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 19px">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="30">
+<div style="display: flex; height: 19px; background: {{l.bg}}; white-space: pre">
+<span style="width: 48px; flex: none; text-align: right; color: #9C8F81; padding-right: 16px; box-sizing: border-box">{{l.n}}</span>
+<span style="flex: 1; min-width: 0"><sc-for list="{{l.t}}" as="s" hint-placeholder-count="3"><span style="color: {{s.c}}">{{s.x}}</span></sc-for><sc-if value="{{l.sw}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; width: 10px; height: 10px; margin-left: 12px; background: #6C5EB5; border: 1px solid #EDE6DA; vertical-align: -1px"></span></sc-if></span>
+<span style="width: 58px; flex: none; text-align: right; padding-right: 18px; box-sizing: border-box; color: #C6BAA9">{{l.cy}}</span>
+</div>
+</sc-for>
+<div style="margin: 0 18px 0 48px; padding: 2px 0; background: #2E2A45; border-radius: 4px; display: flex; align-items: center">
+<div style="flex: 1; color: #B4ADDC; white-space: pre; line-height: 19px">        lda scroll
+        sec
+        sbc #$01
+        and #$07
+        sta scroll</div>
+<div style="font-family: 'Instrument Sans', system-ui, sans-serif; color: #D9D4F2; padding: 0 14px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; font-size: 12px; line-height: 16px"><span><b style="background: #6C5EB5; color: #FFFFFF; border-radius: 4px; padding: 2px 7px">Tab</b> to accept</span><span>Qwen, on this Mac</span></div>
+</div>
+</div>
+<!-- output -->
+<div style="height: 104px; flex: none; background: #2B2421; border-top: 1px solid #453A34; padding: 10px 18px; box-sizing: border-box; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 20px">
+<div style="font-family: 'Instrument Sans', system-ui, sans-serif; display: flex; gap: 18px; font-size: 13px; padding-bottom: 4px"><b>Build</b><span style="color: #B8AB99">Problems</span><span style="color: #B8AB99">Terminal</span></div>
+<div><span style="color: #9AD284">Done</span>  night-courier.prg, 0 errors, 0 warnings, 0.4 s</div>
+<div style="color: #C6BAA9">3 assets rebuilt: courier.sprites, city.map, theme.sid</div>
+</div>
+</div>
+
+<!-- machine -->
+<div style="width: 420px; flex: none; background: #2B2421; border-left: 1px solid #453A34; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 8px">
+<svg width="368" height="261" viewBox="0 0 384 272" role="img" aria-label="Night Courier running: a small ship flying over a city at night" style="border-radius: 6px; flex: none" shape-rendering="crispEdges">
+<rect width="384" height="272" fill="#6C5EB5"></rect>
+<rect x="32" y="36" width="320" height="200" fill="#000000"></rect>
+<path d="M60 70h2v2h-2zM112 84h2v2h-2zM150 62h2v2h-2zM206 92h2v2h-2zM246 66h2v2h-2zM300 88h2v2h-2zM330 64h2v2h-2zM84 112h2v2h-2zM182 116h2v2h-2zM276 120h2v2h-2z" fill="#959595"></path>
+<path d="M296 72h16v4h4v16h-4v4h-16v-4h-4V76h4z" fill="#B8C76F"></path>
+<path d="M32 212V164h16v-16h24v24h16v-32h8v-8h16v40h24v-24h32v16h16v-40h24v48h16v-24h24v-8h8v-8h8v40h24v-32h32v24h16v-16h16v64z" fill="#352879"></path>
+<path d="M32 212v-24h24v-16h16v24h32v-32h24v24h16v-8h40v16h24v-24h16v-8h8v32h32v-16h24v16h16v-32h24v24h24v24z" fill="#444444"></path>
+<path d="M108 172h4v4h-4zM116 172h4v4h-4zM108 184h4v4h-4zM156 188h4v4h-4zM164 196h4v4h-4zM212 172h4v4h-4zM220 184h4v4h-4zM260 188h4v4h-4zM308 180h4v4h-4zM316 188h4v4h-4zM60 180h4v4h-4zM60 192h4v4h-4z" fill="#B8C76F"></path>
+<path d="M32 212h320v24H32z" fill="#588D43"></path><path d="M32 212h320v4H32z" fill="#9AD284"></path>
+<g transform="translate(112 104)"><path d="{{ship1}}" fill="#959595"></path><path d="{{ship2}}" fill="#70A4B2"></path><path d="{{ship3}}" fill="#B8C76F"></path></g>
+<path d="M150 118h10v2h-10zM172 118h10v2h-10z" fill="#FFFFFF"></path>
+<text x="40" y="51" fill="#FFFFFF" style="font-family: 'Press Start 2P', monospace; font-size: 8px">SCORE 004200</text><text x="264" y="51" fill="#B8C76F" style="font-family: 'Press Start 2P', monospace; font-size: 8px">MAIL 3/8</text>
+</svg>
+<div style="width: 12px; height: 261px; border-radius: 3px; background: #453A34; position: relative; overflow: hidden" role="img" aria-label="Raster time in use this frame: lines 248 to 311 and 0 to 30"><span style="position: absolute; left: 0; right: 0; top: 0; height: 26px; background: #E8DC7A"></span><span style="position: absolute; left: 0; right: 0; bottom: 0; height: 54px; background: #E8DC7A"></span></div>
+</div>
+<div style="display: flex; justify-content: space-between; color: #C6BAA9"><span>VICE, running at 50 Hz</span><span>raster</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 15px">Frame time</b><span>95 of 312 lines</span></div>
+<div style="display: flex; height: 22px; border-radius: 4px; overflow: hidden; background: #453A34"><span style="width: 23%; background: #E8DC7A"></span><span style="width: 7.4%; background: #F0A27A"></span></div>
+<div style="display: flex; gap: 18px; color: #DDD3C4"><span><span style="display: inline-block; width: 10px; height: 10px; background: #E8DC7A; margin-right: 6px"></span>scrollMap 71</span><span><span style="display: inline-block; width: 10px; height: 10px; background: #F0A27A; margin-right: 6px"></span>music 23</span><span>moveShip 1</span></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 15px">Memory</b><span>38 KB free</span></div>
+<div style="display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{mem}}" as="m" hint-placeholder-count="64"><span style="height: 16px; background: {{m}}"></span></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; color: #DDD3C4">
+<span><span style="display: inline-block; width: 10px; height: 10px; background: #A9A0F5; margin-right: 6px"></span>code</span>
+<span><span style="display: inline-block; width: 10px; height: 10px; background: #F0A27A; margin-right: 6px"></span>music</span>
+<span><span style="display: inline-block; width: 10px; height: 10px; background: #70A4B2; margin-right: 6px"></span>sprites</span>
+<span><span style="display: inline-block; width: 10px; height: 10px; background: #E8DC7A; margin-right: 6px"></span>charset</span>
+<span><span style="display: inline-block; width: 10px; height: 10px; background: #9AD284; margin-right: 6px"></span>map</span>
+<span><span style="display: inline-block; width: 10px; height: 10px; background: #8A7C6E; margin-right: 6px"></span>ROM, I/O</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 4px"><b style="font-size: 15px">Live values</b><span>updates while it runs</span></div>
+<div style="display: flex; padding: 6px 0; border-top: 1px solid #453A34; font-family: 'JetBrains Mono', ui-monospace, monospace"><span style="flex: 1">shipX</span><span style="width: 90px; color: #C6BAA9">$d000</span><span style="color: #F0A27A">$68</span></div>
+<div style="display: flex; padding: 6px 0; border-top: 1px solid #453A34; font-family: 'JetBrains Mono', ui-monospace, monospace"><span style="flex: 1">scroll</span><span style="width: 90px; color: #C6BAA9">$02</span><span style="color: #F0A27A">$05</span></div>
+<div style="display: flex; padding: 6px 0; border-top: 1px solid #453A34; font-family: 'JetBrains Mono', ui-monospace, monospace"><span style="flex: 1">frame</span><span style="width: 90px; color: #C6BAA9">$03</span><span style="color: #F0A27A">$c1</span></div>
+<div style="display: flex; padding: 6px 0; border-top: 1px solid #453A34; font-family: 'JetBrains Mono', ui-monospace, monospace"><span style="flex: 1">mail</span><span style="width: 90px; color: #C6BAA9">$04</span><span style="color: #F0A27A">$03</span></div>
+<div style="display: flex; padding: 6px 0; border-top: 1px solid #453A34; font-family: 'JetBrains Mono', ui-monospace, monospace"><span style="flex: 1">lives</span><span style="width: 90px; color: #C6BAA9">$05</span><span style="color: #F0A27A">$02</span></div>
+</div>
+</div>
+</div>
+
+<!-- status -->
+<div style="height: 28px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 16px; background: #3A302B; color: #DDD3C4; font-size: 12px"><span>Line 50, column 9</span><span>LM Studio connected</span><span>VICE 3.11</span><span style="flex: 1"></span><span>C64 Ultimate online</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const ship = ['','','','11..........','121.........','1221........','12221.......','122221111...','12222222211.','3.1222233221','331222233321','3.1222222221','.1222222211.','.11111111...','..12221.....','.12221......','.1221.......','.111........'];
+const bits = (k) => ship.map((r, y) => [...r].map((c, x) => c === k ? 'M' + x * 2 + ' ' + y + 'h2v1h-2z' : '').join('')).join('');
+const src = [
+[1,'// Night Courier'],[2,'BasicUpstart2(start)'],[3,''],[4,'.const RASTER = $f8'],[5,'.const SHIP_X = $d000'],[6,''],[7,'* = $0810 "Main"'],[8,'start:  ... // 19 lines folded: set up the raster interrupt'],[28,''],
+[29,'irq:'],[30,'        asl $d019       // acknowledge','6'],[31,'        inc $d020       // border','6',1],[32,'        jsr moveShip','6'],[33,'        jsr scrollMap','6'],[34,'        dec $d020','6'],[35,'        jmp $ea31','3'],[36,''],
+[37,'moveShip:'],[38,'        lda $dc00       // joystick, port 2','4'],[39,'        lsr','2'],[40,'        lsr','2'],[41,'        lsr             // left?','2'],[42,'        bcs !+','2/3'],[43,'        dec SHIP_X','6'],[44,'!:      lsr             // right?','2'],[45,'        bcs !+','2/3'],[46,'        inc SHIP_X','6'],[47,'!:      rts','6'],[48,''],[49,'scrollMap:']];
+const col = (w) => /^\/\//.test(w) ? '#A99C8D' : /^"/.test(w) ? '#A5D38A' : /^\./.test(w) ? '#8FD0C4' : /^#?\$|^#/.test(w) ? '#F0A27A' : /^(asl|inc|dec|jsr|jmp|lda|lsr|bcs|rts)$/.test(w) ? '#A9A0F5' : /:$/.test(w) || /^[A-Z_]{3,}$/.test(w) ? '#E8DC7A' : '#EDE6DA';
+const lines = src.map(([n, x, cy, sw]) => ({ n, cy: cy || '', sw: !!sw, bg: 'transparent', t: (x.match(/\/\/.*|"[^"]*"|\s+|[^\s]+/g) || []).map((w) => ({ x: w, c: col(w) })) }));
+const mem = Array.from({ length: 64 }, (_, i) => i < 2 ? '#8A7C6E' : i < 4 ? '#A9A0F5' : i < 8 ? '#F0A27A' : i === 8 ? '#70A4B2' : i === 12 || i === 13 ? '#E8DC7A' : i > 15 && i < 24 ? '#9AD284' : i > 39 && i < 48 || i > 51 ? '#8A7C6E' : '#453A34');
+return { ship1: bits('1'), ship2: bits('2'), ship3: bits('3'), lines, mem };
+}
+}
+</script>
+</body>
+</html>

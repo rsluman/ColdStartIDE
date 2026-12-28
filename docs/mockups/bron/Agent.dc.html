@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid #6C5EB5;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #211C1A; color: #EDE6DA; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 13px; border-radius: 12px">
+
+<!-- title bar -->
+<div style="height: 52px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #B7AC97; color: #2A2320">
+<div style="display: flex; gap: 8px" aria-hidden="true"><span style="width: 12px; height: 12px; border-radius: 6px; background: #E0604F"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #E3B341"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #63A356"></span></div>
+<div style="font-weight: 700; font-size: 14px; margin-left: 8px">Night Courier</div>
+<div style="color: #4B4038">main</div>
+<div style="flex: 1"></div>
+<button style="height: 32px; padding: 0 12px; border-radius: 6px; background: #CBC1AE; font-weight: 500">C64, PAL</button>
+<button style="height: 32px; padding: 0 12px; border-radius: 6px; background: #CBC1AE; font-weight: 500">Kick Assembler</button>
+<div style="display: flex; gap: 2px">
+<button style="height: 32px; padding: 0 16px; border-radius: 6px 0 0 6px; background: #352879; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="#FFFFFF"></path></svg>Run in VICE</button>
+<button style="height: 32px; padding: 0 16px; border-radius: 0 6px 6px 0; background: #352879; color: #FFFFFF; font-weight: 600">Send to C64 Ultimate</button>
+</div>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex">
+
+<!-- rail -->
+<nav aria-label="Workspaces" style="width: 76px; flex: none; background: #A3977F; color: #2A2320; display: flex; flex-direction: column; gap: 6px; padding: 12px 8px; box-sizing: border-box; font-size: 12px; font-weight: 600">
+<a href="Main.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L1 8L6 14M14 2L19 8L14 14"></path></svg>Code</a>
+<a href="Sprites.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path d="M4 0h4v4h4V0h4v4h4v8h-4v4h-4v-4H8v4H4v-4H0V4h4z"></path></svg>Sprites</a>
+<a href="Map.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="16" viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M0 0h8v7H0zM10 0h8v7h-8zM0 9h8v7H0zM10 9h8v7h-8z"></path></svg>Map</a>
+<a href="Debug.dc.html" style="height: 56px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 3h16M1 8h10M1 13h16"></path><circle cx="14" cy="8" r="2.5" fill="currentColor" stroke="none"></circle></svg>Debug</a>
+<a href="Agent.dc.html" aria-current="page" style="height: 56px; border-radius: 6px; background: #3A302B; color: #F4EEE2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1h18v14H1zM5 5l3 3l-3 3M10 11h5"></path></svg>Agent</a>
+</nav>
+
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 16px 18px; box-sizing: border-box; gap: 14px">
+<div style="display: flex; gap: 8px"><button onClick="{{pick0}}" style="flex: 1; text-align: left; padding: 10px 12px; border-radius: 6px; background: {{bg0}}"><b style="display: block">Qwen 4</b><span style="font-size: 12px">OpenCode, on this Mac</span></button><button onClick="{{pick1}}" style="flex: 1; text-align: left; padding: 10px 12px; border-radius: 6px; background: {{bg1}}"><b style="display: block">Claude Code</b><span style="font-size: 12px">with your own login</span></button><button onClick="{{pick2}}" style="flex: 1; text-align: left; padding: 10px 12px; border-radius: 6px; background: {{bg2}}"><b style="display: block">Claude Code, local</b><span style="font-size: 12px">with Qwen 4 in LM Studio</span></button></div>
+<div style="flex: 1; min-height: 0; background: #211C1A; border: 1px solid #453A34; border-radius: 8px; padding: 16px; box-sizing: border-box; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 21px; display: flex; flex-direction: column; gap: 10px">
+<div style="color: #A99C8D">{{banner}}</div>
+<div style="background: #3A302B; border-radius: 6px; padding: 10px 12px">&gt; Make the stars twinkle. Spend at most 4 raster lines on it.</div>
+<div>I'll cycle the star colours in colour RAM from the raster interrupt.</div>
+<div style="display: flex; gap: 12px; padding: 7px 12px; background: #2B2421; border-radius: 6px"><span style="flex: 1">edit main.asm</span><span style="color: #9AD284">14 lines added</span></div>
+<div style="display: flex; gap: 12px; padding: 7px 12px; background: #2B2421; border-radius: 6px"><span style="flex: 1">build</span><span style="color: #9AD284">ok, 0.4 s</span></div>
+<div style="display: flex; gap: 12px; padding: 7px 12px; background: #2B2421; border-radius: 6px"><span style="flex: 1">run in VICE, screenshot</span><span style="color: #F0A27A">score flickers</span></div>
+<div>My second star sits in row 0, where the score is. Moving it to row 5.</div>
+<div style="display: flex; gap: 12px; padding: 7px 12px; background: #2B2421; border-radius: 6px"><span style="flex: 1">edit main.asm</span><span style="color: #9AD284">1 line changed</span></div>
+<div style="display: flex; gap: 12px; padding: 7px 12px; background: #2B2421; border-radius: 6px"><span style="flex: 1">build</span><span style="color: #9AD284">ok, 0.4 s</span></div>
+<div style="display: flex; gap: 12px; padding: 7px 12px; background: #2B2421; border-radius: 6px"><span style="flex: 1">run in VICE, screenshot</span><span style="color: #9AD284">stars twinkle, score steady</span></div>
+<div style="display: flex; gap: 12px; padding: 7px 12px; background: #2B2421; border-radius: 6px"><span style="flex: 1">measure frame time</span><span style="color: #9AD284">1 line, limit 4</span></div>
+<div>Done. It costs 42 cycles per frame, less than one raster line. Ready for you to review.</div>
+<div style="flex: 1"></div>
+<div style="border: 1px solid #6C5EB5; border-radius: 6px; padding: 10px 12px; display: flex">&gt; <span style="width: 9px; height: 19px; background: #A9A0F5; margin-left: 8px"></span></div>
+</div>
+<div style="display: flex; gap: 20px; color: #DDD3C4"><span>Allowed: build, run, read memory, screenshot</span><span>Asks first: shell, files outside this project</span></div>
+</div>
+<div style="width: 440px; flex: none; background: #2B2421; border-left: 1px solid #453A34; padding: 16px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<b style="font-size: 18px">Review the change</b>
+<div style="display: flex; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px"><svg width="186" height="132" viewBox="0 0 384 272" role="img" aria-label="Night Courier running: a small ship flying over a city at night" style="border-radius: 6px; flex: none" shape-rendering="crispEdges">
+<rect width="384" height="272" fill="#6C5EB5"></rect>
+<rect x="32" y="36" width="320" height="200" fill="#000000"></rect>
+<path d="M60 70h2v2h-2zM112 84h2v2h-2zM150 62h2v2h-2zM206 92h2v2h-2zM246 66h2v2h-2zM300 88h2v2h-2zM330 64h2v2h-2zM84 112h2v2h-2zM182 116h2v2h-2zM276 120h2v2h-2z" fill="#959595"></path>
+<path d="M296 72h16v4h4v16h-4v4h-16v-4h-4V76h4z" fill="#B8C76F"></path>
+<path d="M32 212V164h16v-16h24v24h16v-32h8v-8h16v40h24v-24h32v16h16v-40h24v48h16v-24h24v-8h8v-8h8v40h24v-32h32v24h16v-16h16v64z" fill="#352879"></path>
+<path d="M32 212v-24h24v-16h16v24h32v-32h24v24h16v-8h40v16h24v-24h16v-8h8v32h32v-16h24v16h16v-32h24v24h24v24z" fill="#444444"></path>
+<path d="M108 172h4v4h-4zM116 172h4v4h-4zM108 184h4v4h-4zM156 188h4v4h-4zM164 196h4v4h-4zM212 172h4v4h-4zM220 184h4v4h-4zM260 188h4v4h-4zM308 180h4v4h-4zM316 188h4v4h-4zM60 180h4v4h-4zM60 192h4v4h-4z" fill="#B8C76F"></path>
+<path d="M32 212h320v24H32z" fill="#588D43"></path><path d="M32 212h320v4H32z" fill="#9AD284"></path>
+<g transform="translate(112 104)"><path d="{{ship1}}" fill="#959595"></path><path d="{{ship2}}" fill="#70A4B2"></path><path d="{{ship3}}" fill="#B8C76F"></path></g>
+<path d="M150 118h10v2h-10zM172 118h10v2h-10z" fill="#FFFFFF"></path>
+<text x="40" y="51" fill="#68372B" style="font-family: 'Press Start 2P', monospace; font-size: 8px">SCORE 004200</text><text x="264" y="51" fill="#B8C76F" style="font-family: 'Press Start 2P', monospace; font-size: 8px">MAIL 3/8</text>
+</svg><span>First try: score flickers</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><svg width="186" height="132" viewBox="0 0 384 272" role="img" aria-label="Night Courier running: a small ship flying over a city at night" style="border-radius: 6px; flex: none" shape-rendering="crispEdges">
+<rect width="384" height="272" fill="#6C5EB5"></rect>
+<rect x="32" y="36" width="320" height="200" fill="#000000"></rect>
+<path d="M60 70h2v2h-2zM112 84h2v2h-2zM150 62h2v2h-2zM206 92h2v2h-2zM246 66h2v2h-2zM300 88h2v2h-2zM330 64h2v2h-2zM84 112h2v2h-2zM182 116h2v2h-2zM276 120h2v2h-2z" fill="#FFFFFF"></path>
+<path d="M296 72h16v4h4v16h-4v4h-16v-4h-4V76h4z" fill="#B8C76F"></path>
+<path d="M32 212V164h16v-16h24v24h16v-32h8v-8h16v40h24v-24h32v16h16v-40h24v48h16v-24h24v-8h8v-8h8v40h24v-32h32v24h16v-16h16v64z" fill="#352879"></path>
+<path d="M32 212v-24h24v-16h16v24h32v-32h24v24h16v-8h40v16h24v-24h16v-8h8v32h32v-16h24v16h16v-32h24v24h24v24z" fill="#444444"></path>
+<path d="M108 172h4v4h-4zM116 172h4v4h-4zM108 184h4v4h-4zM156 188h4v4h-4zM164 196h4v4h-4zM212 172h4v4h-4zM220 184h4v4h-4zM260 188h4v4h-4zM308 180h4v4h-4zM316 188h4v4h-4zM60 180h4v4h-4zM60 192h4v4h-4z" fill="#B8C76F"></path>
+<path d="M32 212h320v24H32z" fill="#588D43"></path><path d="M32 212h320v4H32z" fill="#9AD284"></path>
+<g transform="translate(112 104)"><path d="{{ship1}}" fill="#959595"></path><path d="{{ship2}}" fill="#70A4B2"></path><path d="{{ship3}}" fill="#B8C76F"></path></g>
+<path d="M150 118h10v2h-10zM172 118h10v2h-10z" fill="#FFFFFF"></path>
+<text x="40" y="51" fill="#FFFFFF" style="font-family: 'Press Start 2P', monospace; font-size: 8px">SCORE 004200</text><text x="264" y="51" fill="#B8C76F" style="font-family: 'Press Start 2P', monospace; font-size: 8px">MAIL 3/8</text>
+</svg><span>Second try: correct</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between"><b style="font-size: 15px">main.asm</b><span style="color: #9AD284">14 lines added</span></div>
+<div style="background: #211C1A; border-radius: 6px; padding: 10px 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; line-height: 19px"><div style="display: flex; background: transparent; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284"></span><span>        jsr scrollMap</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        jsr twinkle</span></div><div style="display: flex; background: transparent; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284"></span><span>        dec $d020</span></div><div style="display: flex; background: transparent; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284"></span><span>        jmp $ea31</span></div><div style="display: flex; background: transparent; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284"></span><span> </span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>twinkle:</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        inc frame</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        lda frame</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        lsr</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        lsr</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        lsr</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        and #$03</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        tax</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        lda starCol,x</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        sta $d800+83</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        sta $d800+215</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>        rts</span></div><div style="display: flex; background: #28382A; white-space: pre"><span style="width: 30px; text-align: center; color: #9AD284">+</span><span>starCol: .byte 11, 12, 15, 1</span></div></div></div>
+<div style="flex: 1"></div>
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px"><button onClick="{{accept}}" style="flex: 1; height: 44px; border-radius: 6px; background: #6C5EB5; color: #FFFFFF; font-weight: 600">Accept and commit</button><button onClick="{{undo}}" style="flex: 1; height: 44px; border-radius: 6px; background: #453A34; font-weight: 600">Undo everything</button></div></sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: center"><span style="flex: 1; font-weight: 600">{{result}}</span><button onClick="{{reopen}}" style="height: 44px; padding: 0 16px; border-radius: 6px; background: #453A34; font-weight: 600">Review again</button></div></sc-if>
+<span style="color: #C6BAA9">A git snapshot was made before the agent started.</span>
+</div>
+
+</div>
+<div style="height: 28px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 16px; background: #3A302B; color: #DDD3C4; font-size: 12px"><span>All three agents share the same tools</span><span>LM Studio connected</span><span style="flex: 1"></span><span>VICE 3.11</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+state = { p: 0, r: '' };
+renderVals() {
+const ship = ['','','','11..........','121.........','1221........','12221.......','122221111...','12222222211.','3.1222233221','331222233321','3.1222222221','.1222222211.','.11111111...','..12221.....','.12221......','.1221.......','.111........'];
+const bits = (k) => ship.map((r, y) => [...r].map((c, x) => c === k ? 'M' + x * 2 + ' ' + y + 'h2v1h-2z' : '').join('')).join('');
+const s = this.state, set = (o) => () => this.setState(o), bg = (k) => s.p === k ? '#6C5EB5' : '#3A302B';
+return { ship1: bits('1'), ship2: bits('2'), ship3: bits('3'), bg0: bg(0), bg1: bg(1), bg2: bg(2), pick0: set({ p: 0 }), pick1: set({ p: 1 }), pick2: set({ p: 2 }),
+banner: ['OpenCode, Qwen4-35B-A3B, served by LM Studio', 'Claude Code, your Claude account', 'Claude Code, Qwen4-35B-A3B, served by LM Studio'][s.p],
+open: !s.r, done: !!s.r, result: s.r || '', accept: set({ r: 'Committed to main' }), undo: set({ r: 'Back to the snapshot' }), reopen: set({ r: '' }) };
+}
+}
+</script>
+</body>
+</html>
