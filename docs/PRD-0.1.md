@@ -44,6 +44,7 @@ The rule against GPL code in the app also applies to SID players and emulators.
 ## Fixed decisions
 
 - **Native only.** Swift, with SwiftUI for the interface. No web views, Electron or other embedded browser technology.
+- **It looks and works like a Mac app.** Standard menu bar, window toolbar, sidebar and inspector, with the system font, system controls and system colours. No custom title bar, no column of icons along the side. See `mockups/7-menu.png` for the menus.
 - **AppKit for the code editor.** It uses `NSTextView` inside the SwiftUI interface, because SwiftUI's own text editor has no line numbers or error markers. AppKit is native macOS technology.
 - **macOS 15 or later, on Apple silicon.**
 - **Signed and notarized** with Roelf Sluman's Apple Developer account. His name is visible to users as the developer.

@@ -140,6 +140,7 @@ Uitgangspunten:
 | `mockups/4-map.png` | Tile- en mapeditor |
 | `mockups/5-debug.png` | Debugger |
 | `mockups/6-agent.png` | Agent en beoordeling van wijzigingen |
+| `mockups/7-menu.png` | Code, met het menu Build open |
 
 In `mockups/bron/` staan de bronbestanden (`.dc.html`), met de exacte maten, kleuren en teksten. Ze werken alleen op het ontwerpcanvas, niet los in een browser. `Main.dc.html` is het scherm Code. Gebruik ze als naslag, niet als productiecode.
 
@@ -147,6 +148,8 @@ Deze map is een momentopname. Het ontwerp wordt bijgehouden op een privécanvas 
 
 ### Ontwerpprincipes
 
+- Het is een echte Mac-app: menubalk, werkbalk in het venster, navigatiekolom links, inspector rechts. Gebruik de standaardonderdelen van macOS en teken ze niet na. Elke actie staat ook in een menu.
+- Schakelen tussen Code, Sprites, Map, Debug en Agent gaat via de werkbalk of Cmd+1 tot en met Cmd+5.
 - Het lopende spel blijft in beeld bij Code, Sprites en Debug.
 - Rastertijd en geheugen staan naast de code.
 - De interface is Engelstalig.
@@ -155,14 +158,12 @@ Deze map is een momentopname. Het ontwerp wordt bijgehouden op een privécanvas 
 
 | Rol | Waarde |
 |---|---|
-| Titelbalk, zijbalk | `#B7AC97`, `#A3977F` |
-| Paneel, editor, lijn | `#2B2421`, `#211C1A`, `#453A34` |
-| Tekst, gedempte tekst | `#EDE6DA`, `#C6BAA9` |
-| Hoofdknop, selectie | `#352879`, `#6C5EB5` |
+| Vensters, panelen, lijnen, tekst | Systeemkleuren van macOS; de mockups tonen de donkere weergave |
+| Accentkleur van de app | `#6C5EB5` |
 | Code: opcode, label, getal | `#A9A0F5`, `#E8DC7A`, `#F0A27A` |
-| Code: directive, tekst, commentaar | `#8FD0C4`, `#A5D38A`, `#A99C8D` |
+| Code: directive, tekst, commentaar | `#8FD0C4`, `#A5D38A`, `#9A9AA1` |
 
-Letters: Instrument Sans voor de interface, JetBrains Mono voor code, Press Start 2P voor C64-tekst.
+Letters: het systeemlettertype (SF Pro) voor de interface, SF Mono of Menlo voor code, Press Start 2P voor C64-tekst.
 
 ### Wat in de mockups niet echt is
 
