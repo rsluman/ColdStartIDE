@@ -8,7 +8,7 @@ Version 0.2 adds our own assembler: a command-line program that understands the 
 
 **The release is a success if** the same source gives exactly the same bytes in our assembler and in the original, for every program in the test set.
 
-The working name of the command is `coldasm`. It can still change.
+In the app it is called Cold Start Assembler. The working name of the command is `coldasm`. Both can still change.
 
 ## Scope
 
