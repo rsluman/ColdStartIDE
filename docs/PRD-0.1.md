@@ -16,15 +16,28 @@ Mac users who write C64 programs in Kick Assembler, or want to start. They have 
 
 | In 0.1 | Not in 0.1 |
 |---|---|
-| Edit Kick Assembler source files | Sprite, character, map and sound editors |
+| Edit Kick Assembler source files | Sprite, character and map editors |
 | Build, with errors shown in the code | Debugger, breakpoints, stepping |
 | Run in VICE | Live game view inside the IDE |
 | Run on the C64 Ultimate | AI features and the terminal panel (planned for 0.2) |
 | Memory map of the last build | Autocomplete, cycle counts, raster time |
 | Guided setup of the required tools | Atari, MADS and other assemblers |
+| | Sound effects and music (see [After 0.1](#after-01)) |
 | | Disk images, cartridges, automatic updates |
 
 The mockups in `docs/mockups` show the long-term product. For 0.1 only the general look, the start screen and the layout of the code screen apply.
+
+## After 0.1
+
+**Sound and music** are part of the long-term product, but not of 0.1. The goal is that you can make sound effects and music for the C64's SID chip part of your project, just like sprites and maps.
+
+Still to decide, in a separate requirements document:
+
+- Whether the IDE gets its own editors, imports files from existing music tools, or both.
+- How you listen to a sound or tune while you work: in the IDE, in VICE or on the C64 Ultimate.
+- Which version it belongs to.
+
+The rule against GPL code in the app also applies to SID players and emulators.
 
 ## Fixed decisions
 

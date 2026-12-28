@@ -4,7 +4,7 @@
 
 6502 development for the Mac.
 
-Cold Start IDE is a planned open source development environment for the Commodore 64: code, sprites, tile maps, debugging and an AI agent in one app.
+Cold Start IDE is a planned open source development environment for the Commodore 64: code, sprites, tile maps, sound, music, debugging and an AI agent in one app.
 
 **Status: design stage.** There is no working app yet. The screen below is a mockup of the long-term goal.
 
@@ -17,6 +17,7 @@ The first release, 0.1, will do three things: edit Kick Assembler code, build it
 - A code editor for Kick Assembler that shows the cycle count of every line
 - One key to build and run in the VICE emulator
 - A sprite editor and a tile and map editor whose output is rebuilt with your code
+- Sound effects and music for the SID chip as part of your project
 - Raster time, memory use and live variables next to the source
 - A debugger that links VICE to your source code
 - Sending a build straight to a C64 Ultimate
@@ -30,7 +31,7 @@ Atari 8-bit support may follow later.
 |---|---|---|
 | 0.1 | Write, build and run in VICE and on a C64 Ultimate | Next: testing the risky parts |
 | 0.2 | Terminal panel for an AI agent | Planned |
-| Later | Sprites, characters, maps, debugger | Ideas |
+| Later | Sprites, characters, maps, sound and music, debugger | Ideas |
 
 There are no release dates yet. To hear about the first release, choose **Watch > Custom > Releases** on GitHub.
 
