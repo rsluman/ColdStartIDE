@@ -15,6 +15,7 @@ The first release, 0.1, will do three things: edit Kick Assembler code, build it
 ## What we want to build
 
 - A code editor for Kick Assembler that shows the cycle count of every line
+- Our own command-line assembler that understands the syntax of other well-known assemblers
 - One key to build and run in the VICE emulator
 - A sprite editor and a tile and map editor whose output is rebuilt with your code
 - Sound effects and music for the SID chip as part of your project
@@ -30,7 +31,7 @@ Atari 8-bit support may follow later.
 | Version | Goal | Status |
 |---|---|---|
 | 0.1 | Write, build and run in VICE and on a C64 Ultimate | Next: testing the risky parts |
-| 0.2 | Terminal panel for an AI agent | Planned |
+| 0.2 | Our own assembler, and a terminal panel for an AI agent | Planned |
 | Later | Sprites, characters, maps, sound and music, debugger | Ideas |
 
 There are no release dates yet. To hear about the first release, choose **Watch > Custom > Releases** on GitHub.

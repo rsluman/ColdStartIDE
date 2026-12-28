@@ -20,6 +20,7 @@ Cold Start IDE wordt een open source-project. De licentie is Apache 2.0.
 - Minimaal macOS 15, op Apple Silicon.
 - Versie 0.1: code schrijven, assembleren en uitvoeren in VICE en op de C64 Ultimate. Zie `PRD-0.1.md`; bij verschillen gaat dat document voor.
 - 0.1 komt als ondertekende en genotariseerde download op GitHub.
+- Een eigen assembler is een eis voor 0.2: een los terminalprogramma met vlaggen, onderdeel van het project, dat de syntax van andere bekende assemblers begrijpt. Welke syntaxen en op welke basis is nog open.
 - Geluid en muziek horen bij het product, maar niet bij 0.1. Hoe en in welke versie is nog open; zie "After 0.1" in `PRD-0.1.md`.
 - LLM-ondersteuning met zowel Qwen als Claude Code, vanaf 0.2.
 - Een terminalpaneel voor de agent klinkt goed. Voorkeur om met Qwen 4 te beginnen, geserveerd door LM Studio.
@@ -125,7 +126,7 @@ Uitgangspunten:
 ## Bouwvolgorde
 
 1. **0.1:** schrijven, bouwen, uitvoeren. De mijlpalen staan in `PRD-0.1.md`.
-2. **0.2, voorstel:** terminalpaneel en MCP-server. Laat Qwen 4 en Claude vooraf, los van de IDE, dezelfde drie opdrachten maken: rasterbalk, sprite met joystick en scrollende tekst.
+2. **0.2:** eigen assembler (eis). Voorstel: ook het terminalpaneel en de MCP-server. Laat Qwen 4 en Claude vooraf, los van de IDE, dezelfde drie opdrachten maken: rasterbalk, sprite met joystick en scrollende tekst.
 3. **Daarna, voorstel:** sprite-editor, teken-, tile- en mapeditor, geluid en muziek, debugger, en als laatste ACP en aanvullen tijdens het typen.
 
 ## De mockups
