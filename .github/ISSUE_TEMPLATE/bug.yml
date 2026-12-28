@@ -19,6 +19,6 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: Cold Start IDE, macOS, Kick Assembler, and VICE or C64 Ultimate firmware
+      placeholder: Cold Start IDE, macOS, assembler, and VICE or C64 Ultimate firmware
     validations:
       required: true

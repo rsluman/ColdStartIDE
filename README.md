@@ -8,13 +8,13 @@ Cold Start IDE is a planned open source development environment for the Commodor
 
 **Status: design stage.** There is no working app yet. The screen below is a mockup of the long-term goal.
 
-The first release, 0.1, will do three things: edit Kick Assembler code, build it, and run it in VICE or on a C64 Ultimate. See the [requirements for 0.1](docs/PRD-0.1.md).
+The first release, 0.1, will do three things: edit 6502 assembly code, build it, and run it in VICE or on a C64 Ultimate. See the [requirements for 0.1](docs/PRD-0.1.md).
 
-![Mockup of the code screen: Kick Assembler source next to the running game, with raster time and memory use](docs/mockups/2-code.png)
+![Mockup of the code screen: assembly source next to the running game, with raster time and memory use](docs/mockups/2-code.png)
 
 ## What we want to build
 
-- A code editor for Kick Assembler that shows the cycle count of every line
+- A code editor for 6502 assembly that shows the cycle count of every line
 - Our own command-line assembler that understands Kick Assembler, ACME and 64tass syntax
 - One key to build and run in the VICE emulator
 - A sprite editor and a tile and map editor whose output is rebuilt with your code
@@ -41,10 +41,12 @@ More mockups are in [docs/mockups](docs/mockups). The background research and op
 
 ## Software you will need
 
-These are the plans for 0.1. Cold Start IDE will not include Kick Assembler, Java or VICE. You install them yourself:
+These are the plans for 0.1, which still builds with Kick Assembler. Our own assembler follows in 0.2, and then most projects no longer need Kick Assembler or Java.
+
+Cold Start IDE will not include these programs. You install them yourself:
 
 - A Mac with Apple silicon and macOS 15 or later
-- [Kick Assembler](http://theweb.dk/KickAssembler/), which needs Java
+- [Kick Assembler](http://theweb.dk/KickAssembler/), which needs Java (for 0.1)
 - [VICE](https://vice-emu.sourceforge.io/), which also provides the ROM files
 
 ## Contributing

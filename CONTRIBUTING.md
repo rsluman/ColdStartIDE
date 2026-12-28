@@ -6,7 +6,7 @@ Thanks for taking a look. The project is at the design stage, so ideas, question
 
 - Read the [requirements for 0.1](docs/PRD-0.1.md) and tell us what is missing or wrong.
 - Share how you build and test C64 programs on a Mac today.
-- Tell us about quirks of Kick Assembler, VICE or the C64 Ultimate that the IDE should handle.
+- Tell us about quirks of assemblers, VICE or the C64 Ultimate that the IDE should handle.
 
 Use [Discussions](https://github.com/rsluman/ColdStartIDE/discussions) for questions and ideas, and [Issues](https://github.com/rsluman/ColdStartIDE/issues) for concrete problems and proposals.
 
@@ -17,7 +17,7 @@ Open an issue first and wait for a reply, so that nobody does work that does not
 - The app is native: Swift, SwiftUI, and AppKit for the code editor. No web views.
 - It targets macOS 15 or later on Apple silicon.
 - Branch from `develop` and open your pull request against `develop`. The `main` branch holds released work.
-- Add tests for code that talks to Kick Assembler, VICE or the C64 Ultimate. Tests must run without those programs.
+- Add tests for code that talks to an assembler, VICE or the C64 Ultimate. Tests must run without those programs.
 
 ## What you may add
 
