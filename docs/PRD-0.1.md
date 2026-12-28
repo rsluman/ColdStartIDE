@@ -19,7 +19,7 @@ Mac users who write C64 programs in Kick Assembler, or want to start. They have 
 | Edit Kick Assembler source files | Sprite, character and map editors |
 | Build, with errors shown in the code | Debugger, breakpoints, stepping |
 | Run in VICE | Live game view inside the IDE |
-| Run on the C64 Ultimate | AI features and the terminal panel (planned for 0.2) |
+| Run on the C64 Ultimate | AI features and the terminal panel (planned for 0.3) |
 | Memory map of the last build | Autocomplete, cycle counts, raster time |
 | Guided setup of the required tools | Atari, MADS and other assemblers |
 | | Sound effects and music (see [After 0.1](#after-01)) |
@@ -29,9 +29,7 @@ The mockups in `docs/mockups` show the long-term product. For 0.1 only the gener
 
 ## After 0.1
 
-**Our own assembler** is a requirement for 0.2. It is a command-line program with flags that also works without the IDE. Cold Start IDE calls it, and it is part of the project. It understands the syntax of other well-known assemblers.
-
-Still to decide, in the requirements for 0.2: which syntaxes come first, how complete each one must be, and whether we build on existing open source code. For 0.1 nothing changes: it uses Kick Assembler, behind one interface, so that another assembler can be added.
+**Our own assembler** is a requirement for 0.2. It is a command-line program with flags that also works without the IDE. Cold Start IDE calls it, and it is part of the project. It understands the syntax of Kick Assembler, ACME and 64tass. See the [draft requirements for 0.2](PRD-0.2.md). For 0.1 nothing changes: it uses Kick Assembler, behind one interface, so that another assembler can be added.
 
 **Sound and music** are part of the long-term product, but not of 0.1. The goal is that you can make sound effects and music for the C64's SID chip part of your project, just like sprites and maps.
 

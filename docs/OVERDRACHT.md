@@ -20,9 +20,9 @@ Cold Start IDE wordt een open source-project. De licentie is Apache 2.0.
 - Minimaal macOS 15, op Apple Silicon.
 - Versie 0.1: code schrijven, assembleren en uitvoeren in VICE en op de C64 Ultimate. Zie `PRD-0.1.md`; bij verschillen gaat dat document voor.
 - 0.1 komt als ondertekende en genotariseerde download op GitHub.
-- Een eigen assembler is een eis voor 0.2: een los terminalprogramma met vlaggen, onderdeel van het project, dat de syntax van andere bekende assemblers begrijpt. Welke syntaxen en op welke basis is nog open.
+- Een eigen assembler is een eis voor 0.2: een los terminalprogramma met vlaggen, onderdeel van het project, dat de syntax van Kick Assembler (het veelgebruikte deel), ACME en 64tass begrijpt. Zelf gebouwd in Swift. Zie `PRD-0.2.md` (concept).
 - Geluid en muziek horen bij het product, maar niet bij 0.1. Hoe en in welke versie is nog open; zie "After 0.1" in `PRD-0.1.md`.
-- LLM-ondersteuning met zowel Qwen als Claude Code, vanaf 0.2.
+- LLM-ondersteuning met zowel Qwen als Claude Code, vanaf 0.3.
 - Een terminalpaneel voor de agent klinkt goed. Voorkeur om met Qwen 4 te beginnen, geserveerd door LM Studio.
 - De mockups zijn "prima voor nu".
 - De projecteigenaar schrijft zijn C64-code in Kick Assembler en zijn Atari-code in MADS.
@@ -43,7 +43,7 @@ Licenties zijn op 28 december 2026 in de repositories bekeken. Alleen Kick Assem
 |---|---|---|---|
 | Code-editor | `NSTextView` met [SwiftTreeSitter](https://github.com/tree-sitter/swift-tree-sitter) en [Neon](https://github.com/ChimeHQ/Neon) | BSD 3-Clause | Inbouwen |
 | Kick-grammatica | [tree-sitter-kickass](https://github.com/froogle/tree-sitter-kickass) | MIT | Inbouwen |
-| Terminal, vanaf 0.2 | [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) | MIT | Inbouwen |
+| Terminal, vanaf 0.3 | [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) | MIT | Inbouwen |
 | Taalondersteuning Kick | [kickass_ls](https://github.com/cybersorcerer/kickass_ls) | Apache 2.0 | Los proces via LSP |
 | Assembler | Kick Assembler 5.25 | Geen licentie gevonden | Gebruiker installeert zelf |
 | Assembler, meeleverbaar | [R65](https://github.com/zstarczali/R65) | MIT | Zegt Kick 5.25-compatibel te zijn; jong, dus eerst testen |
@@ -126,8 +126,9 @@ Uitgangspunten:
 ## Bouwvolgorde
 
 1. **0.1:** schrijven, bouwen, uitvoeren. De mijlpalen staan in `PRD-0.1.md`.
-2. **0.2:** eigen assembler (eis). Voorstel: ook het terminalpaneel en de MCP-server. Laat Qwen 4 en Claude vooraf, los van de IDE, dezelfde drie opdrachten maken: rasterbalk, sprite met joystick en scrollende tekst.
-3. **Daarna, voorstel:** sprite-editor, teken-, tile- en mapeditor, geluid en muziek, debugger, en als laatste ACP en aanvullen tijdens het typen.
+2. **0.2:** eigen assembler. De eisen staan in `PRD-0.2.md`.
+3. **0.3, voorstel:** terminalpaneel en MCP-server. Laat Qwen 4 en Claude vooraf, los van de IDE, dezelfde drie opdrachten maken: rasterbalk, sprite met joystick en scrollende tekst.
+4. **Daarna, voorstel:** sprite-editor, teken-, tile- en mapeditor, geluid en muziek, debugger, en als laatste ACP en aanvullen tijdens het typen.
 
 ## De mockups
 
