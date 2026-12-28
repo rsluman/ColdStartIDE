@@ -4,3 +4,13 @@ dist/
 build/
 *.log
 KickAss.jar
+
+# Xcode and Swift
+xcuserdata/
+DerivedData/
+.build/
+Local.xcconfig
+
+# C64 output and ROMs
+*.prg
+*.rom

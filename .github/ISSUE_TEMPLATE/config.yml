@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or open discussion
+    url: https://github.com/rsluman/ColdStartIDE/discussions
+    about: Ask a question or talk about how you develop for the C64

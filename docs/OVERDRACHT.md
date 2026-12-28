@@ -171,4 +171,3 @@ Letters: Instrument Sans voor de interface, JetBrains Mono voor code, Press Star
 
 - Is Qwen 4 goed genoeg in Kick Assembler? Er is geen test gevonden.
 - Kan VICE terugspoelen of moet de IDE daarvoor snapshots bewaren?
-- Zijn "Cold Start" en "Cold Start IDE" vrij als merk? Het Europese register (TMview, klasse 9 en 42) was niet bereikbaar.

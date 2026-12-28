@@ -1,5 +1,7 @@
 # Cold Start IDE
 
+![Status: design stage](https://img.shields.io/badge/status-design_stage-6C5EB5) ![macOS 15 or later](https://img.shields.io/badge/macOS-15_or_later-352879) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-588D43)](LICENSE)
+
 6502 development for the Mac.
 
 Cold Start IDE is a planned open source development environment for the Commodore 64: code, sprites, tile maps, debugging and an AI agent in one app.
@@ -22,18 +24,29 @@ The first release, 0.1, will do three things: edit Kick Assembler code, build it
 
 Atari 8-bit support may follow later.
 
+## Roadmap
+
+| Version | Goal | Status |
+|---|---|---|
+| 0.1 | Write, build and run in VICE and on a C64 Ultimate | Next: testing the risky parts |
+| 0.2 | Terminal panel for an AI agent | Planned |
+| Later | Sprites, characters, maps, debugger | Ideas |
+
+There are no release dates yet. To hear about the first release, choose **Watch > Custom > Releases** on GitHub.
+
 More mockups are in [docs/mockups](docs/mockups). The background research and open questions are in [docs/OVERDRACHT.md](docs/OVERDRACHT.md) (in Dutch).
 
 ## Software you will need
 
-Cold Start IDE will not include these. You install them yourself:
+These are the plans for 0.1. Cold Start IDE will not include Kick Assembler, Java or VICE. You install them yourself:
 
+- A Mac with Apple silicon and macOS 15 or later
 - [Kick Assembler](http://theweb.dk/KickAssembler/), which needs Java
 - [VICE](https://vice-emu.sourceforge.io/), which also provides the ROM files
 
 ## Contributing
 
-Cold Start IDE is a native Mac app in Swift and SwiftUI, without web views. Please open an issue before you start on code. Only add code, graphics or music that you made yourself or that has a compatible license, and list it in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Never commit `KickAss.jar`, ROM files or API keys.
+Ideas and experience are very welcome, also if you do not write code. See [CONTRIBUTING.md](CONTRIBUTING.md). Please open an issue before you start on code.
 
 ## License
 
